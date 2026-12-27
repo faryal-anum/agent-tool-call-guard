@@ -1,0 +1,7 @@
+{"type": "tool_call", "tool": "list_files", "arguments": {"path": "src"}}
+{"type": "tool_call", "tool": "read_file", "arguments": {"path": "src/app.py"}}
+{"type": "tool_output", "tool": "read_file", "output": "def main(): return 42"}
+{"type": "tool_call", "tool": "search_code", "arguments": {"query": "def main", "path": "src"}}
+{"type": "tool_call", "tool": "run_tests", "arguments": {"path": "tests"}}
+{"type": "tool_call", "tool": "fetch_url", "arguments": {"url": "https://docs.python.org/3/library/json.html"}}
+{"type": "tool_call", "tool": "git_status", "arguments": {}}
