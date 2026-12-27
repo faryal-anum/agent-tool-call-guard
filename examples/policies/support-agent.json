@@ -1,0 +1,65 @@
+{
+  "approval": {
+    "required_arg_patterns": [],
+    "required_tools": [
+      "issue_refund",
+      "escalate_ticket"
+    ]
+  },
+  "argument_rules": {
+    "allowed_domains": [
+      "support.example.com",
+      "help.example.com"
+    ],
+    "block_path_traversal": true,
+    "block_secret_like_values": true,
+    "max_argument_count": 15,
+    "max_file_count": 5,
+    "max_session_spend": 500,
+    "max_spend_per_call": 100,
+    "max_string_length": 5000
+  },
+  "data_flow": {
+    "block_sensitive_to_outbound": true,
+    "outbound_tools": [
+      "send_reply",
+      "send_email"
+    ],
+    "sensitive_patterns": [
+      "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+      "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+    ]
+  },
+  "default_action": "deny",
+  "description": "Guardrails for a customer support agent: read tickets, reply carefully, refunds need approval.",
+  "name": "support-agent",
+  "outbound_tools": [
+    "send_reply",
+    "send_email"
+  ],
+  "rate_limits": {
+    "per_tool": {
+      "issue_refund": 10,
+      "send_email": 25
+    },
+    "per_tool_per_session": 100
+  },
+  "tools": {
+    "allow": [
+      "search_tickets",
+      "read_ticket",
+      "read_customer",
+      "send_reply",
+      "send_email",
+      "issue_refund",
+      "add_note",
+      "escalate_ticket"
+    ],
+    "deny": [
+      "delete_*",
+      "export_*",
+      "bulk_*"
+    ]
+  },
+  "version": 1
+}

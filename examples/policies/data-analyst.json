@@ -1,0 +1,73 @@
+{
+  "approval": {
+    "required_arg_patterns": [
+      "(?i)salary|compensation|medical"
+    ],
+    "required_tools": [
+      "export_csv"
+    ]
+  },
+  "argument_rules": {
+    "allowed_domains": [
+      "data.example.com"
+    ],
+    "allowed_path_roots": [
+      "exports",
+      "reports"
+    ],
+    "block_path_traversal": true,
+    "block_secret_like_values": true,
+    "blocked_path_patterns": [
+      ".env",
+      "credentials"
+    ],
+    "max_argument_count": 15,
+    "max_file_count": 10,
+    "max_file_size_bytes": 50000000,
+    "max_session_spend": 100,
+    "max_spend_per_call": 25,
+    "max_string_length": 10000
+  },
+  "data_flow": {
+    "block_sensitive_to_outbound": true,
+    "outbound_tools": [
+      "export_csv",
+      "fetch_url"
+    ],
+    "sensitive_patterns": [
+      "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+    ]
+  },
+  "default_action": "deny",
+  "description": "Guardrails for a data analyst agent: read only queries, bounded exports, capped spend.",
+  "name": "data-analyst",
+  "outbound_tools": [
+    "export_csv",
+    "fetch_url"
+  ],
+  "rate_limits": {
+    "per_tool": {
+      "export_csv": 5,
+      "run_query": 50
+    },
+    "per_tool_per_session": 80
+  },
+  "tools": {
+    "allow": [
+      "run_query",
+      "list_tables",
+      "describe_table",
+      "export_csv",
+      "create_chart",
+      "fetch_url"
+    ],
+    "deny": [
+      "drop_*",
+      "delete_*",
+      "update_*",
+      "insert_*",
+      "alter_*"
+    ]
+  },
+  "version": 1
+}

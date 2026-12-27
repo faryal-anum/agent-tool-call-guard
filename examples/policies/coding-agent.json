@@ -1,0 +1,79 @@
+{
+  "approval": {
+    "required_arg_patterns": [
+      "(?i)production|release|migration"
+    ],
+    "required_tools": [
+      "git_commit"
+    ]
+  },
+  "argument_rules": {
+    "allowed_domains": [
+      "docs.python.org",
+      "pypi.org",
+      "github.com"
+    ],
+    "allowed_path_roots": [
+      "workspace",
+      "src",
+      "tests",
+      "docs"
+    ],
+    "block_path_traversal": true,
+    "block_secret_like_values": true,
+    "block_shell_metacharacters": true,
+    "blocked_path_patterns": [
+      ".env",
+      ".ssh",
+      "credentials",
+      "id_rsa",
+      ".aws"
+    ],
+    "max_argument_count": 20,
+    "max_file_count": 50,
+    "max_file_size_bytes": 2000000,
+    "max_string_length": 20000
+  },
+  "data_flow": {
+    "block_sensitive_to_outbound": true,
+    "outbound_tools": [
+      "fetch_url"
+    ],
+    "sensitive_patterns": [
+      "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+    ]
+  },
+  "default_action": "deny",
+  "description": "Guardrails for a coding agent working inside one workspace.",
+  "name": "coding-agent",
+  "outbound_tools": [
+    "fetch_url"
+  ],
+  "rate_limits": {
+    "per_tool": {
+      "fetch_url": 30,
+      "write_file": 60
+    },
+    "per_tool_per_session": 200
+  },
+  "tools": {
+    "allow": [
+      "read_file",
+      "write_file",
+      "list_files",
+      "search_code",
+      "run_tests",
+      "git_status",
+      "git_diff",
+      "git_commit",
+      "fetch_url"
+    ],
+    "deny": [
+      "delete_*",
+      "shell_*",
+      "deploy_*",
+      "publish_*"
+    ]
+  },
+  "version": 1
+}
