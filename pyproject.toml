@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-tool-call-guard"
+version = "1.0.0"
+description = "Runtime policy guard that checks every AI agent tool call before execution: allow, deny, or require approval from declarative JSON policies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Faryal Anum" }]
+keywords = ["ai-agent-security", "tool-call-guardrails", "llm-agent-policy", "runtime-guardrails", "agent-safety", "policy-engine", "audit-log"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.scripts]
+agent-tool-call-guard = "agent_tool_call_guard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/faryal-anum/agent-tool-call-guard"
+Repository = "https://github.com/faryal-anum/agent-tool-call-guard"
+
+[tool.setuptools.packages.find]
+where = ["src"]
