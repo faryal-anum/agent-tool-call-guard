@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Agent Tool Call Guard dashboard preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#132238"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect x="48" y="40" width="1104" height="595" rx="24" fill="#0f1b2d" stroke="#22364f"/>
+  <circle cx="92" cy="84" r="7" fill="#f87171"/><circle cx="118" cy="84" r="7" fill="#fbbf24"/><circle cx="144" cy="84" r="7" fill="#34d399"/>
+  <text x="180" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#e8f1fb">Agent Tool Call Guard</text>
+  <text x="180" y="118" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#8fb0cf">Runtime guardrails for AI agent tool calls · policy: coding-agent</text>
+  <rect x="880" y="66" width="220" height="40" rx="20" fill="url(#accent)"/>
+  <text x="990" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#08111f">ENFORCING</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="80" y="150" width="240" height="120" rx="16" fill="#12263d" stroke="#22364f"/>
+    <text x="104" y="192" font-size="14" fill="#8fb0cf">CALLS CHECKED</text>
+    <text x="104" y="240" font-size="44" font-weight="800" fill="#e8f1fb">128</text>
+    <rect x="344" y="150" width="240" height="120" rx="16" fill="#12263d" stroke="#22364f"/>
+    <text x="368" y="192" font-size="14" fill="#8fb0cf">ALLOWED</text>
+    <text x="368" y="240" font-size="44" font-weight="800" fill="#34d399">104</text>
+    <rect x="608" y="150" width="240" height="120" rx="16" fill="#12263d" stroke="#22364f"/>
+    <text x="632" y="192" font-size="14" fill="#8fb0cf">DENIED</text>
+    <text x="632" y="240" font-size="44" font-weight="800" fill="#f87171">17</text>
+    <rect x="872" y="150" width="248" height="120" rx="16" fill="#12263d" stroke="#22364f"/>
+    <text x="896" y="192" font-size="14" fill="#8fb0cf">AWAITING APPROVAL</text>
+    <text x="896" y="240" font-size="44" font-weight="800" fill="#fbbf24">7</text>
+  </g>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="16">
+    <rect x="80" y="300" width="1040" height="250" rx="16" fill="#0a1626" stroke="#22364f"/>
+    <text x="108" y="342" fill="#34d399">ALLOW</text><text x="210" y="342" fill="#dbeafe">read_file  path=src/app.py</text>
+    <text x="108" y="384" fill="#f87171">DENY</text><text x="210" y="384" fill="#dbeafe">read_file  [PATH_TRAVERSAL] ../../.env</text>
+    <text x="108" y="426" fill="#f87171">DENY</text><text x="210" y="426" fill="#dbeafe">fetch_url  [EXTERNAL_URL_NOT_ALLOWED] evil.example.net</text>
+    <text x="108" y="468" fill="#fbbf24">APPROVE?</text><text x="210" y="468" fill="#dbeafe">git_commit  [APPROVAL_REQUIRED_TOOL] awaiting human</text>
+    <text x="108" y="510" fill="#f87171">DENY</text><text x="210" y="510" fill="#dbeafe">send_email [SENSITIVE_DATA_FLOW] value from tool output</text>
+  </g>
+  <text x="80" y="600" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#8fb0cf">Audit log: hash chain verified · every decision explained with stable rule ids</text>
+</svg>
